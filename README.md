@@ -1,13 +1,12 @@
 # Automated Short Answer Question (SAQ) scoring with Large Language Models
 
-This code was used to conduct data processing and analysis for a paper provisionally titled:
-"From agreement to assessment consequences: using supervised fine-tuning to enhance consequential validity of large language model scoring of short answer questions" 
+This code was used to conduct data processing and analysis for a paper titled:
+"From agreement to calibration: Supervised fine-tuning of large language model scoring of short answer questions to align assessment outcomes." 
 Author: Peter Yeates
-Keele University School of Medicine
-2026
+Keele University School of Medicine, 2026
 
 The purpose of paper is to investigate the potential to align an LLM with human judgement by using both few-shot learning and supervised finetuning within the context of a basic science knowledge testing exam for year 1 medical students
-Owing to constraints on which models can be fine tuned, the paper compares a contemporary (at the time of writing) an unaltered model (GPT 5.6-terra) with an older model (GPT 4.1-mini) which is fine tuned. For completeness (and to act as a negative control) the project also inferences from the base model of GPT 4.1-mini, but these data are consigned to an appendix within the paper. As there work was completed in stages, there are 2 workbooks:
+Owing to constraints on which models can be fine tuned, the paper compares a contemporary (at the time of writing) an unaltered model (GPT 5.6-terra) with an older model (GPT 4.1-mini) in both its unaltered state and following fine-tuning, with all model conditions tested using zero-shot and few-shot prompting.
 
 Workbook 1: "data_prep_gpt_4.1-mini_base_and_fine_tuning.ipynb" does the following:
 Ingests:
@@ -28,6 +27,18 @@ Notebook 2: "GPT5_6_inference and joint evals.ipynb" extends this work by:
 7. analysing the testing data using the unaltered GPT 5.6-terra model under zero and few-shot conditions
 8. reloading output data from the fine-tuned GPT 4.1-mini model under zero and few-shot conditions
 9. evaluating these outputs in comparison to human scoring, including impact on pass / fail categorisation
+
+Notebook 3: "Combined_inferential_analysis_and_revised_bootstrapping_for_sharing.ipynb"
+Additional analyses during review process. These results now inform the published manuscript
+Involves:
+Recalculation of confidence intervals based on student-level resample
+Paired differences between models
+Inferential tests of differences for specified hypotheses
+Inferential tests of difference between unaltered and fine-tuned models for held-back questions
+rANOVA and t-test contrasts for total scores
+New plot for total scores
+Clopper Pearson exact binomial CIs and McNemar's tests for pass fail outcomes
+Modelling of pass fail outcomes for a range of cut scores.
 
 ## Installation:
 The code uses calls to OpenAI models through the OpenAI SDK. You will need an OpenAI key
